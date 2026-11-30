@@ -209,4 +209,53 @@ final class ToastManagerTests: XCTestCase {
 
     XCTAssertEqual(model.duration, 5)
   }
+
+  func testDismissingButtonRemovesToastAndRunsActionOnce() {
+    let manager = ToastManager()
+    var dismissCount = 0
+    var actionCount = 0
+    let model = manager.append(ToastValue(
+      message: "Test Message",
+      button: ToastButton(title: "Undo", dismissesToast: true) { actionCount += 1 },
+      onDismiss: { dismissCount += 1 }
+    ))
+
+    manager.handleTap(of: model.button!, in: model)
+
+    XCTAssertTrue(manager.models.isEmpty)
+    XCTAssertEqual(dismissCount, 1)
+    XCTAssertEqual(actionCount, 1)
+  }
+
+  func testDismissingButtonDoesNotDismissTwiceWhenAlreadyRemoved() {
+    let manager = ToastManager()
+    var dismissCount = 0
+    let model = manager.append(ToastValue(
+      message: "Test Message",
+      button: ToastButton(title: "Undo", dismissesToast: true) {},
+      onDismiss: { dismissCount += 1 }
+    ))
+
+    manager.remove(model)
+    manager.handleTap(of: model.button!, in: model)
+
+    XCTAssertEqual(dismissCount, 1)
+  }
+
+  func testDefaultButtonLeavesToastInPlace() {
+    let manager = ToastManager()
+    var dismissCount = 0
+    var actionCount = 0
+    let model = manager.append(ToastValue(
+      message: "Test Message",
+      button: ToastButton(title: "Undo") { actionCount += 1 },
+      onDismiss: { dismissCount += 1 }
+    ))
+
+    manager.handleTap(of: model.button!, in: model)
+
+    XCTAssertEqual(manager.models.count, 1)
+    XCTAssertEqual(dismissCount, 0)
+    XCTAssertEqual(actionCount, 1)
+  }
 }

@@ -93,6 +93,12 @@ let toast = ToastValue(
 )
 ```
 
+Set `dismissesToast: true` to also dismiss the toast when the button is tapped. The toast is removed first (`onDismiss` fires once), then `action` runs. Default `false`: the toast stays until its timer or a swipe.
+
+```swift
+ToastButton(title: "Undo", dismissesToast: true) { /* … */ }
+```
+
 ## Styling
 
 > This fork adds `ToastStyle` and `ToastValue.detail`. With neither used, toasts look and behave exactly like 1.1.2.

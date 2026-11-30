@@ -50,6 +50,12 @@ internal final class ToastManager: ObservableObject {
     }
   }
 
+  /// Handles a button tap: removes the toast first when the button asks for it (same path as a swipe), then runs the action.
+  internal func handleTap(of button: ToastButton, in model: ToastModel) {
+    if button.dismissesToast { remove(model) }
+    button.action()
+  }
+
   internal func startRemovalTask(for model: ToastModel) async {
     if let duration = model.value.duration {
       do {

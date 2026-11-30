@@ -79,19 +79,25 @@ public struct ToastButton {
   /// The action to perform when the button is tapped.
   public var action: () -> Void
 
+  /// Whether tapping the button also dismisses its toast. Default is `false`.
+  public var dismissesToast: Bool
+
   /// Creates a new toast button with the specified title, color, and action.
   ///
   /// - Parameters:
   ///   - title: The text to display on the button.
   ///   - color: The color of the button text. Default is `.primary`.
+  ///   - dismissesToast: When `true`, tapping the button removes its toast (firing `onDismiss`) and then runs `action`. Default is `false`.
   ///   - action: The closure to execute when the button is tapped.
   public init(
     title: String,
     color: Color = .primary,
+    dismissesToast: Bool = false,
     action: @escaping () -> Void
   ) {
     self.title = title
     self.color = color
+    self.dismissesToast = dismissesToast
     self.action = action
   }
 }
