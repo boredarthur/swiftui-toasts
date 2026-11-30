@@ -3,6 +3,7 @@ import SwiftUI
 internal struct ToastView: View {
   @ObservedObject var model: ToastModel
   var style = ToastStyle()
+  var onButtonTap: (ToastButton) -> Void = { $0.action() }
   @Environment(\.colorScheme) private var colorScheme
 
   private var isDark: Bool { colorScheme == .dark }
@@ -92,7 +93,7 @@ internal struct ToastView: View {
 
   private func buttonView(_ button: ToastButton) -> some View {
     Button {
-      button.action()
+      onButtonTap(button)
     } label: {
       ZStack {
         Capsule()

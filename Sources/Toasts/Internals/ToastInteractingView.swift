@@ -27,7 +27,7 @@ internal struct ToastInteractingView: View {
 
   @MainActor
   private var main: some View {
-    ToastView(model: model, style: manager.style)
+    ToastView(model: model, style: manager.style) { manager.handleTap(of: $0, in: model) }
       .offset(y: yOffset ?? 0)
       .gesture(dragGesture)
       .animation(.spring, value: isDragging)
