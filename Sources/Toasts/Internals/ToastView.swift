@@ -109,6 +109,7 @@ internal struct ToastView: View {
       .fixedSize(horizontal: true, vertical: false)
     }
     .buttonStyle(.plain)
+    .accessibilityLabel(button.accessibilityLabel ?? button.title)
   }
 }
 

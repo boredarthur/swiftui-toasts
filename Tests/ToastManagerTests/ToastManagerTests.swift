@@ -210,6 +210,11 @@ final class ToastManagerTests: XCTestCase {
     XCTAssertEqual(model.duration, 5)
   }
 
+  func testButtonAccessibilityLabelDefaultsToNoneAndKeepsAGivenOne() {
+    XCTAssertNil(ToastButton(title: "Open") {}.accessibilityLabel)
+    XCTAssertEqual(ToastButton(title: "Open", accessibilityLabel: "Open drafts") {}.accessibilityLabel, "Open drafts")
+  }
+
   func testDismissingButtonRemovesToastAndRunsActionOnce() {
     let manager = ToastManager()
     var dismissCount = 0
