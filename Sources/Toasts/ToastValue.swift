@@ -82,22 +82,28 @@ public struct ToastButton {
   /// Whether tapping the button also dismisses its toast. Default is `false`.
   public var dismissesToast: Bool
 
+  /// What VoiceOver reads for the button, when the visible title alone is too short to say what it does.
+  public var accessibilityLabel: String?
+
   /// Creates a new toast button with the specified title, color, and action.
   ///
   /// - Parameters:
   ///   - title: The text to display on the button.
   ///   - color: The color of the button text. Default is `.primary`.
   ///   - dismissesToast: When `true`, tapping the button removes its toast (firing `onDismiss`) and then runs `action`. Default is `false`.
+  ///   - accessibilityLabel: What VoiceOver reads instead of `title`. Default is `nil`, which reads the title.
   ///   - action: The closure to execute when the button is tapped.
   public init(
     title: String,
     color: Color = .primary,
     dismissesToast: Bool = false,
+    accessibilityLabel: String? = nil,
     action: @escaping () -> Void
   ) {
     self.title = title
     self.color = color
     self.dismissesToast = dismissesToast
+    self.accessibilityLabel = accessibilityLabel
     self.action = action
   }
 }
