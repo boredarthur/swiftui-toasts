@@ -80,7 +80,7 @@ internal struct ToastView: View {
       .kerning(style.messageTracking ?? 0)
       .font(style.messageFont)
       ._foregroundColor(style.messageColor)
-      .lineLimit(2)
+      .lineLimit(model.button == nil ? 2 : 3)
       .truncationMode(.tail)
       .id(model.message)
       .transition(.asymmetric(
